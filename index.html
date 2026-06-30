@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Quản Lý Kế Hoạch Dạy Học - Trường THCS Mỹ Phước</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/handsontable/dist/handsontable.full.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/handsontable/dist/handsontable.full.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>HỆ THỐNG KẾ HOẠCH DẠY HỌC & BÁO GIẢNG</h2>
+        
+        <div class="login-panel">
+            <div class="form-group">
+                <label for="namHoc">Năm học:</label>
+                <select id="namHoc">
+                    <option value="">-- Đang tải dữ liệu --</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="truongHoc">Trường học:</label>
+                <select id="truongHoc" disabled>
+                    <option value="">-- Chọn Trường --</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="giaoVien">Giáo viên:</label>
+                <select id="giaoVien" disabled>
+                    <option value="">-- Chọn Giáo viên --</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="matKhau">Mật khẩu:</label>
+                <input type="password" id="matKhau" placeholder="Nhập mật khẩu nhập liệu">
+            </div>
+
+            <button id="btnDangNhap" onclick="xuLyDangNhap()">Đăng nhập hệ thống</button>
+        </div>
+
+        <div id="workspacePanel" style="display: none; margin-top: 20px;">
+            <div class="toolbar">
+                <label for="tuanChon">Chọn Tuần báo giảng:</label>
+                <select id="tuanChon" onchange="taiDuLieuBaoGiangTheoTuan()">
+                    </select>
+                <button id="btnLuu" onclick="xuLyLuuBaoGiang()" class="btn-success">💾 Lưu lịch báo giảng</button>
+                <button id="btnIn" onclick="xuLyInAnPDF()" class="btn-primary">🖨️ Xuất bản in (PDF)</button>
+            </div>
+
+            <div id="gridBaoGiang" style="width: 100%; height: 500px; overflow: hidden;"></div>
+        </div>
+        
+        <div id="statusBar" class="status-bar" style="display: none;"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
